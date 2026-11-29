@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" id="icon-fav" type="image/png" href="img/icon-64.png">
   <link rel="apple-touch-icon" id="icon-touch" href="img/icon-180.png">
-  <meta name="build" content="5d4306103c">
+  <meta name="build" content="c5defab568">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inconsolata:wght@300;400&display=swap" rel="stylesheet">
@@ -1305,7 +1305,7 @@ function ribbonSvg(jd, now) {
          '<circle cx="' + it.x + '" cy="' + ax + '" r="2.6" fill="' + c + '"/>';
     if (it.n === 'Moon') {
       s += '<clipPath id="mc"><circle cx="' + it.x + '" cy="' + yc + '" r="' + it.d / 2 + '"/></clipPath>' +
-           '<image xlink:href="' + frameUrl(now) + '" x="' + (it.x - it.d / 2) + '" y="' + (yc - it.d / 2) + '" width="' + it.d + '" height="' + it.d + '" clip-path="url(#mc)"/>';
+           '<image xlink:href="' + frameUrl(now) + '" x="' + (it.x - it.d / 2) + '" y="' + (yc - it.d / 2) + '" width="' + it.d + '" height="' + it.d + '" clip-path="url(#mc)" onerror="this.onerror=null;this.setAttribute(\'href\',\'img/moon-texture.jpg\');this.setAttribute(\'xlink:href\',\'img/moon-texture.jpg\')"/>';
     } else {
       s += svgImage(it.n, it.x, yc, it.w);
     }
@@ -1607,7 +1607,10 @@ window.addEventListener('load', () => {
   }
 
   img.onload = () => { status.classList.add('hidden'); };
-  img.onerror = () => { status.innerHTML = 'NASA image unavailable.<br><br>Check the network connection.'; };
+  img.onerror = () => {
+    if (img.getAttribute('src') !== 'img/moon-texture.jpg') { img.src = 'img/moon-texture.jpg'; return; }
+    status.innerHTML = 'Moon image unavailable.<br><br>Check the network connection.';
+  };
 
   let minutes = 0;
   function everything(bust) {
